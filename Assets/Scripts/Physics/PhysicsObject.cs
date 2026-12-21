@@ -44,7 +44,11 @@ public class PhysicsObject : MonoBehaviour
     }
     public void Jump(float jumpForce)
     {
-        velocity.y = jumpForce;
+        if (isGrounded)
+        {
+            velocity.y = jumpForce;
+            isGrounded = false;
+        }
     }
     public void Movement(float velocityX)
     {
