@@ -40,7 +40,15 @@ public class PhysicsObject : MonoBehaviour
         Gravity();
 
         //apply the velocity to the rigidbody
-        rb.linearVelocityY = velocity.y;
+        rb.linearVelocity = velocity;
+    }
+    public void Jump(float jumpForce)
+    {
+        velocity.y = jumpForce;
+    }
+    public void Movement(float velocityX)
+    {
+        velocity.x = velocityX;
     }
     public void Gravity()
     {

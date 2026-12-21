@@ -5,10 +5,12 @@ public class PlayerMovement : MonoBehaviour
 {
     [Header("References")]
     private Rigidbody2D rb;
+    private PhysicsObject physicsObject;
 
+    [Header("Data")]
+    public Vector2 velocity;
     [Header("Movement Settings")]
     public Vector2 directionalInput;
-    public Vector2 velocity;
 
     [Header("Acceleration & Deceleration")]
     public float maxSpeed;
@@ -26,6 +28,8 @@ public class PlayerMovement : MonoBehaviour
     {
         //get the reference to the rigidbody component
         rb = GetComponent<Rigidbody2D>();
+        //get the reference to the PhysicsObject component
+        physicsObject = GetComponent<PhysicsObject>();
 
         //calculate acceeleration and deceleration based on max speed and time to reach max speed
         acceleration = maxSpeed / accelerationTime;
@@ -47,14 +51,12 @@ public class PlayerMovement : MonoBehaviour
             playerInput.x += -1f;
         }
 
+        if (isJumping)
+        {
+            Jump();            
+        }
+
         MovementUpdate(playerInput);
-    }
-
-    private void FixedUpdate()
-    {
-        Jump();
-
-        rb.linearVelocity = velocity;
     }
 
     private void MovementUpdate(Vector2 playerInput)
@@ -68,15 +70,13 @@ public class PlayerMovement : MonoBehaviour
         {
             velocity.x = Mathf.MoveTowards(velocity.x, 0f, deceleration * Time.deltaTime);
         }
+
+        physicsObject.Movement(velocity.x);
     }
 
     public void Jump()
-    {
-        if (isJumping)
-        {
-            velocity.y = jumpVelocity;
-
-            isJumping = false;
-        }
+    {          
+        physicsObject.Jump(jumpVelocity);
+        isJumping = false;        
     }
 }
