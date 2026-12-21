@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Data")]
     public Vector2 velocity;
+
     [Header("Movement Settings")]
     public Vector2 directionalInput;
 

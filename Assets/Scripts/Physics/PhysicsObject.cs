@@ -69,6 +69,12 @@ public class PhysicsObject : MonoBehaviour
     }
     public void GroundCheck()
     {
+        //if the object is moving upwards, it is not grounded
+        if (velocity.y > 0)
+        {
+            isGrounded = false;
+            return;
+        }
         //check if the object is grounded
         isGrounded = Physics2D.OverlapBox(transform.position + groundCheckOffset, groundCheckSize, 0, groundCheckLayer);
     }
