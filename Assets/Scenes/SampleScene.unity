@@ -351,7 +351,7 @@ GameObject:
   - component: {fileID: 684442753}
   - component: {fileID: 684442752}
   - component: {fileID: 684442751}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -487,28 +487,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 947014819}
-  - component: {fileID: 947014818}
+  - component: {fileID: 947014820}
   m_Layer: 0
-  m_Name: GravityManager
+  m_Name: PhysicsManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &947014818
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 947014817}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edf8b8fe800994d4d87e9a8888a9cafc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GravityManager
-  bodies:
-  - {fileID: 2061618369}
 --- !u!4 &947014819
 Transform:
   m_ObjectHideFlags: 0
@@ -524,17 +510,42 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2061618369 stripped
+--- !u!114 &947014820
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6074254052816557134, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947014817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94deecac34ee5664592c6fffa48e0b12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsManager
+  physicsObject:
+  - {fileID: 990243293}
+--- !u!114 &990243292 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2292232317600341354, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
   m_PrefabInstance: {fileID: 6294284882280833526}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be63d0dda2bc07840ac132ce3b00d24b, type: 3}
+  m_Script: {fileID: 11500000, guid: b8e5442c9dec24648a54736e761640c7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GravityBody
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+--- !u!114 &990243293 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 767617590214101925, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+  m_PrefabInstance: {fileID: 6294284882280833526}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c096ecf19543cb40b36fb2531e9b9bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsObject
 --- !u!1001 &6294284882280833526
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -583,13 +594,49 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6074254052816557134, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
-      propertyPath: apexTime
-      value: 0.5
+    - target: {fileID: 2292232317600341354, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2416356609575897451, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2416356609575897451, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2416356609575897451, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 990243292}
+    - target: {fileID: 2416356609575897451, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2416356609575897451, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnJump
+      objectReference: {fileID: 0}
+    - target: {fileID: 2416356609575897451, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2416356609575897451, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7134125699468806141, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610258182742763665, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: apexTime
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610258182742763665, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: apexHeight
+      value: 3.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

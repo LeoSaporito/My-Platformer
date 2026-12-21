@@ -16,7 +16,7 @@ public class PlayerController : MonoBehaviour
     {
         if (context.performed)
         {
-            //perform jump action
+            playerMovement.isJumping = true;
         }
     }
 }

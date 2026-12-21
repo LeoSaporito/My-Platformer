@@ -16,16 +16,28 @@ public class PlayerMovement : MonoBehaviour
     public float accelerationTime;
     public float deceleration;
     public float decelerationTime;
+
+    [Header("Jump Settings")]
+    public float jumpVelocity;
+    public float apexHeight;
+    public float apexTime;
+    public bool isJumping;
     private void Start()
     {
+        //get the reference to the rigidbody component
         rb = GetComponent<Rigidbody2D>();
 
+        //calculate acceeleration and deceleration based on max speed and time to reach max speed
         acceleration = maxSpeed / accelerationTime;
         deceleration = maxSpeed / decelerationTime;
+
+        //calculate the jump based on the apex height and time to reach apex
+        jumpVelocity = (2 * apexHeight) / apexTime;
     }
     private void Update()
     {
         Vector2 playerInput = new Vector2();
+
         if (directionalInput.x > 0f)
         {
             playerInput.x += 1f;
@@ -40,6 +52,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        Jump();
+
         rb.linearVelocity = velocity;
     }
 
@@ -53,6 +67,16 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             velocity.x = Mathf.MoveTowards(velocity.x, 0f, deceleration * Time.deltaTime);
+        }
+    }
+
+    public void Jump()
+    {
+        if (isJumping)
+        {
+            velocity.y = jumpVelocity;
+
+            isJumping = false;
         }
     }
 }

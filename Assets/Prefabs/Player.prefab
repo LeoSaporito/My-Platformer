@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 2416356609575897451}
   - component: {fileID: 1052282183411889929}
   - component: {fileID: 8371451090673101462}
-  - component: {fileID: 6074254052816557134}
+  - component: {fileID: 767617590214101925}
   - component: {fileID: 2292232317600341354}
   - component: {fileID: 8610258182742763665}
   m_Layer: 0
@@ -294,7 +294,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -352,7 +352,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &6074254052816557134
+--- !u!114 &767617590214101925
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -361,11 +361,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 7134125699468806141}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be63d0dda2bc07840ac132ce3b00d24b, type: 3}
+  m_Script: {fileID: 11500000, guid: 7c096ecf19543cb40b36fb2531e9b9bf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GravityBody
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicsObject
+  velocity: {x: 0, y: 0}
+  gravity: 0
   apexHeight: 3.5
-  apexTime: 0.25
+  apexTime: 0.5
+  maxSpeed: 10
+  acceleration: 0
+  accelerationTime: 1
+  deceleration: 0
+  decelerationTime: 0.5
+  isGrounded: 0
+  groundCheckOffset: {x: 0, y: -0.47, z: 0}
+  groundCheckSize: {x: 0.85, y: 0.15, z: 0}
+  groundCheckLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  terminalVelocity: 0
 --- !u!114 &2292232317600341354
 MonoBehaviour:
   m_ObjectHideFlags: 0
