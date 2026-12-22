@@ -3,28 +3,44 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    //References
+    #region
     [Header("References")]
     private Rigidbody2D rb;
-    private PhysicsObject physicsObject;
-
+    private PhysicsObject physicsObject;    
+    #endregion
+    
+    //Data
+    #region
     [Header("Data")]
     public Vector2 velocity;
+    #endregion
 
+    //Movement Settings
+    #region
     [Header("Movement Settings")]
     public Vector2 directionalInput;
+    #endregion
 
+    //Acceleration & Deceleration
+    #region
     [Header("Acceleration & Deceleration")]
     public float maxSpeed;
-    public float acceleration;
+    private float acceleration;
     public float accelerationTime;
-    public float deceleration;
+    private float deceleration;
     public float decelerationTime;
+    #endregion
 
+    //Jump Settings
+    #region
     [Header("Jump Settings")]
-    public float jumpVelocity;
+    private float jumpVelocity;
     public float apexHeight;
     public float apexTime;
+    [HideInInspector] 
     public bool isJumping;
+    #endregion
     private void Start()
     {
         //get the reference to the rigidbody component
@@ -59,7 +75,6 @@ public class PlayerMovement : MonoBehaviour
 
         MovementUpdate(playerInput);
     }
-
     private void MovementUpdate(Vector2 playerInput)
     {
         if (playerInput.x != 0f)
@@ -74,7 +89,6 @@ public class PlayerMovement : MonoBehaviour
 
         physicsObject.Movement(velocity.x);
     }
-
     public void Jump()
     {          
         physicsObject.Jump(jumpVelocity);
