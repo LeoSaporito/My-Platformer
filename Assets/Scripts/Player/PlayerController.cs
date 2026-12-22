@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     public PlayerMovement playerMovement;
-    private void Start()
+    private void Awake()
     {
         playerMovement = GetComponent<PlayerMovement>();
     }
@@ -16,7 +16,11 @@ public class PlayerController : MonoBehaviour
     {
         if (context.performed)
         {
-            playerMovement.isJumping = true;
+            playerMovement.OnJumpPressed();
+        }
+        if (context.canceled)
+        {
+            playerMovement.OnJumpReleased();
         }
     }
 }

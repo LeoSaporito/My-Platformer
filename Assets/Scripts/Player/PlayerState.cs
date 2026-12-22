@@ -15,9 +15,8 @@ public class PlayerState : MonoBehaviour
     private PhysicsObject physicsObject;
 
     [Header("State")]
-    public CharacterState state;
     public CharacterState CurrentState { get; private set; } = CharacterState.idle;
-    public Action onStateChanged;
+    public event Action OnStateChanged;
     
     void Start()
     {
@@ -25,7 +24,7 @@ public class PlayerState : MonoBehaviour
     }
     private void Update()
     {
-        if (!physicsObject.isGrounded)
+        if (!physicsObject.IsGrounded)
         {
             if (physicsObject.velocity.y > 0 && CurrentState != CharacterState.jumping)
             {
@@ -51,6 +50,6 @@ public class PlayerState : MonoBehaviour
     private void ChangeState(CharacterState state)
     {
         CurrentState = state;
-        onStateChanged?.Invoke();
+        OnStateChanged?.Invoke();
     }
 }

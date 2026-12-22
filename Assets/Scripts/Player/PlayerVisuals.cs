@@ -13,7 +13,7 @@ public class PlayerVisuals : MonoBehaviour
 
     private void OnEnable()
     {
-        playerState.onStateChanged += UpdateAnimatorState;
+        playerState.OnStateChanged += UpdateAnimatorState;
     }
     private void UpdateAnimatorState()
     {
@@ -46,6 +46,6 @@ public class PlayerVisuals : MonoBehaviour
     }
     private void OnDisable()
     {
-        playerState.onStateChanged -= UpdateAnimatorState;
+        playerState.OnStateChanged -= UpdateAnimatorState;
     }
 }

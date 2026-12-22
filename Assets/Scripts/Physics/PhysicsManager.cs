@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PhysicsManager : MonoBehaviour
 {
-    public List<PhysicsObject> physicsObject = new List<PhysicsObject>();
+    [SerializeField] private List<PhysicsObject> physicsObject = new List<PhysicsObject>();
 
     private void Update()
     {

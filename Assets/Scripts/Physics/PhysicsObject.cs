@@ -15,7 +15,7 @@ public class PhysicsObject : MonoBehaviour
     public float terminalVelocity;
 
     [Header("Ground Check")]
-    public bool isGrounded;
+    public bool IsGrounded { get; private set; }
     public Vector3 groundCheckOffset;
     public Vector3 groundCheckSize;
     public LayerMask groundCheckLayer;
@@ -42,13 +42,23 @@ public class PhysicsObject : MonoBehaviour
         //apply the velocity to the rigidbody
         rb.linearVelocity = velocity;
     }
-    public void Jump(float jumpForce)
+    public bool Jump(float jumpForce)
     {
-        if (isGrounded)
+        velocity.y = jumpForce;
+        IsGrounded = false;
+
+        return true;
+    }
+    public void CutJump(float multiplier)
+    {
+        if (velocity.y > 0f)
         {
-            velocity.y = jumpForce;
-            isGrounded = false;
+            velocity.y *= multiplier;
         }
+    }
+    public float GetJumpVelocity(float height)
+    {
+        return Mathf.Sqrt(2f * Mathf.Abs(gravity) * height);
     }
     public void Movement(float velocityX)
     {
@@ -57,7 +67,7 @@ public class PhysicsObject : MonoBehaviour
     public void Gravity()
     {
         //apply gravity to the velocity if the object is not grounded
-        if (!isGrounded)
+        if (!IsGrounded)
         {
             velocity.y += gravity * Time.fixedDeltaTime;
             velocity.y = Mathf.Clamp(velocity.y, terminalVelocity, velocity.y);
@@ -72,11 +82,11 @@ public class PhysicsObject : MonoBehaviour
         //if the object is moving upwards, it is not grounded
         if (velocity.y > 0)
         {
-            isGrounded = false;
+            IsGrounded = false;
             return;
         }
         //check if the object is grounded
-        isGrounded = Physics2D.OverlapBox(transform.position + groundCheckOffset, groundCheckSize, 0, groundCheckLayer);
+        IsGrounded = Physics2D.OverlapBox(transform.position + groundCheckOffset, groundCheckSize, 0, groundCheckLayer);
     }
     private void OnDrawGizmos()
     {

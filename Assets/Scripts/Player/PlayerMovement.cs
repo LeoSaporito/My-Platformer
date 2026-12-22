@@ -6,7 +6,6 @@ public class PlayerMovement : MonoBehaviour
     //References
     #region
     [Header("References")]
-    private Rigidbody2D rb;
     private PhysicsObject physicsObject;    
     private PlayerVisuals playerVisuals;
     #endregion
@@ -14,7 +13,7 @@ public class PlayerMovement : MonoBehaviour
     //Data
     #region
     [Header("Data")]
-    public Vector2 velocity;
+    public float horizontalVelocity;
     #endregion
 
     //Movement Settings
@@ -26,7 +25,7 @@ public class PlayerMovement : MonoBehaviour
     //Acceleration & Deceleration
     #region
     [Header("Acceleration & Deceleration")]
-    public float maxSpeed;
+    [SerializeField] private float maxSpeed;
     private float acceleration;
     public float accelerationTime;
     private float deceleration;
@@ -36,26 +35,36 @@ public class PlayerMovement : MonoBehaviour
     //Jump Settings
     #region
     [Header("Jump Settings")]
-    private float jumpVelocity;
-    public float apexHeight;
-    public float apexTime;
-    [HideInInspector] 
-    public bool isJumping;
+    [SerializeField] private int maxJumps = 2;
+    
+    public float firstJumpHeight;
+    public float firstJumpTime;
+
+    public float secondJumpHeight;
+
+    [SerializeField] private float jumpCutMultiplier;
+
+    private int jumpsRemaining;
+    private float firstJumpVelocity;
+    private float secondJumpVelocity;
+    
+    private bool canCutJump;    
     #endregion
-    private void Start()
+    private void Awake()
     {
-        //get the reference to the rigidbody component
-        rb = GetComponent<Rigidbody2D>();
         //get the reference to the PhysicsObject component
         physicsObject = GetComponent<PhysicsObject>();
         playerVisuals = GetComponentInChildren<PlayerVisuals>();
-
+    }
+    private void Start()
+    {
         //calculate acceeleration and deceleration based on max speed and time to reach max speed
-        acceleration = maxSpeed / accelerationTime;
-        deceleration = maxSpeed / decelerationTime;
+        acceleration = maxSpeed / Mathf.Max(accelerationTime, 0.01f);
+        deceleration = maxSpeed / Mathf.Max(decelerationTime, 0.01f);
 
-        //calculate the jump based on the apex height and time to reach apex
-        jumpVelocity = (2 * apexHeight) / apexTime;
+        //calculate the jump velocity based on jump height and time to reach apex
+        firstJumpVelocity = physicsObject.GetJumpVelocity(firstJumpHeight);
+        secondJumpVelocity = physicsObject.GetJumpVelocity(secondJumpHeight);
     }
     private void Update()
     {
@@ -72,10 +81,10 @@ public class PlayerMovement : MonoBehaviour
             playerVisuals.FlipDirection(-1);
         }
 
-        if (isJumping)
+        if (physicsObject.IsGrounded)
         {
-            Jump();            
-        }
+            jumpsRemaining = maxJumps;
+        } 
 
         MovementUpdate(playerInput);
     }
@@ -83,19 +92,45 @@ public class PlayerMovement : MonoBehaviour
     {
         if (playerInput.x != 0f)
         {
-            velocity.x += playerInput.x * Time.deltaTime * acceleration;
-            velocity.x = Mathf.Clamp(velocity.x, -maxSpeed, maxSpeed);
+            horizontalVelocity += playerInput.x * Time.deltaTime * acceleration;
+            horizontalVelocity = Mathf.Clamp(horizontalVelocity, -maxSpeed, maxSpeed);
         }
         else
         {
-            velocity.x = Mathf.MoveTowards(velocity.x, 0f, deceleration * Time.deltaTime);
+            horizontalVelocity = Mathf.MoveTowards(horizontalVelocity, 0f, deceleration * Time.deltaTime);
         }
 
-        physicsObject.Movement(velocity.x);
+        physicsObject.Movement(horizontalVelocity);
     }
-    public void Jump()
-    {          
-        physicsObject.Jump(jumpVelocity);
-        isJumping = false;        
+    public void OnJumpPressed()
+    {
+        if(jumpsRemaining <= 0) { return; }
+
+        if (jumpsRemaining == maxJumps)
+        {
+            float jumpVelocity = physicsObject.GetJumpVelocity(firstJumpHeight);
+
+            physicsObject.Jump(jumpVelocity);
+
+            canCutJump = true;
+        }
+        else
+        {
+            float jumpVelocity = physicsObject.GetJumpVelocity(secondJumpHeight);
+
+            physicsObject.Jump(jumpVelocity);
+
+            canCutJump = false;
+        }
+
+        jumpsRemaining--;
+    }
+    public void OnJumpReleased()
+    {
+        if (canCutJump)
+        {
+            physicsObject.CutJump(jumpCutMultiplier);
+            canCutJump = false;
+        }
     }
 }

@@ -399,10 +399,9 @@ MonoBehaviour:
   rb: {fileID: 0}
   velocity: {x: 0, y: 0}
   gravity: 0
-  apexHeight: 3.5
-  apexTime: 0.5
+  apexHeight: 2
+  apexTime: 0.3
   terminalVelocity: 0
-  isGrounded: 0
   groundCheckOffset: {x: -0.08, y: -0.64, z: 0}
   groundCheckSize: {x: 0.49, y: 0.15, z: 0}
   groundCheckLayer:
@@ -433,14 +432,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61d737904f4036b498311f73b31285ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  velocity: {x: 0, y: 0}
+  horizontalVelocity: 0
   directionalInput: {x: 0, y: 0}
   maxSpeed: 12
   accelerationTime: 0.1
   decelerationTime: 0.1
-  apexHeight: 3.5
-  apexTime: 0.5
-  isJumping: 0
+  maxJumps: 2
+  firstJumpHeight: 3.5
+  firstJumpTime: 0.5
+  secondJumpHeight: 3.5
+  jumpCutMultiplier: 0.5
 --- !u!114 &6630505309519414260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -453,4 +454,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b05c66e5a68848a458f7b42cebd55896, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerState
-  state: 0
