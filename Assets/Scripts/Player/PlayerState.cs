@@ -14,10 +14,10 @@ public class PlayerState : MonoBehaviour
     [Header("References")]
     private PhysicsObject physicsObject;
 
-    [Header("Data")]
+    [Header("State")]
     public CharacterState state;
-    public Action onStateChanged;
     public CharacterState CurrentState { get; private set; } = CharacterState.idle;
+    public Action onStateChanged;
     
     void Start()
     {

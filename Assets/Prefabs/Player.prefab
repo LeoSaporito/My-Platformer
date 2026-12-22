@@ -376,8 +376,8 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.35, y: 0.32}
-    newSize: {x: 0.35, y: 0.32}
+    oldSize: {x: 1.5238096, y: 1.7142857}
+    newSize: {x: 1.5238096, y: 1.7142857}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -420,7 +420,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8e5442c9dec24648a54736e761640c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  playerMovement: {fileID: 0}
+  playerMovement: {fileID: 8610258182742763665}
 --- !u!114 &8610258182742763665
 MonoBehaviour:
   m_ObjectHideFlags: 0

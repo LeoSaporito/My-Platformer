@@ -33,6 +33,17 @@ public class PlayerVisuals : MonoBehaviour
                 break;
         }
     }
+    public void FlipDirection(int direction)
+    {
+        if(direction > 0)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else if(direction < 0)
+        {
+            spriteRenderer.flipX = true;
+        }
+    }
     private void OnDisable()
     {
         playerState.onStateChanged -= UpdateAnimatorState;

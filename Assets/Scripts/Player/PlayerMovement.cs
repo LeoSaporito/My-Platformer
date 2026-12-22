@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("References")]
     private Rigidbody2D rb;
     private PhysicsObject physicsObject;    
+    private PlayerVisuals playerVisuals;
     #endregion
     
     //Data
@@ -47,6 +48,7 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         //get the reference to the PhysicsObject component
         physicsObject = GetComponent<PhysicsObject>();
+        playerVisuals = GetComponentInChildren<PlayerVisuals>();
 
         //calculate acceeleration and deceleration based on max speed and time to reach max speed
         acceleration = maxSpeed / accelerationTime;
@@ -62,10 +64,12 @@ public class PlayerMovement : MonoBehaviour
         if (directionalInput.x > 0f)
         {
             playerInput.x += 1f;
+            playerVisuals.FlipDirection(1);
         }
         if (directionalInput.x < 0f)
         {
             playerInput.x += -1f;
+            playerVisuals.FlipDirection(-1);
         }
 
         if (isJumping)
