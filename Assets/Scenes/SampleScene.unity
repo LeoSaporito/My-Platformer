@@ -454,7 +454,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.509434, g: 0.509434, b: 0.509434, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -524,6 +524,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsManager
   physicsObject:
   - {fileID: 990243293}
+--- !u!1 &986629970
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 986629971}
+  m_Layer: 0
+  m_Name: Enemy 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &986629971
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 986629970}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.13559, y: -4.0475, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &990243293 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 767617590214101925, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
@@ -543,13 +574,33 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 469194399310858402, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_Size.x
+      value: 3.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 469194399310858402, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_Size.y
+      value: 7.1200004
+      objectReference: {fileID: 0}
+    - target: {fileID: 469194399310858402, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1833537555020950790, guid: 252176aba61f68e4bb59188f79b9bdcc, type: 3}
+    - target: {fileID: 767617590214101925, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: groundCheckOffset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 767617590214101925, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: groundCheckOffset.y
+      value: -0.77
+      objectReference: {fileID: 0}
     - target: {fileID: 1928686938536684146, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1928686938536684146, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.353
+      value: -2.73
       objectReference: {fileID: 0}
     - target: {fileID: 1928686938536684146, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
       propertyPath: m_LocalPosition.z
@@ -587,6 +638,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8371451090673101462, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_Size.x
+      value: 0.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 8371451090673101462, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_Size.y
+      value: 1.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 8371451090673101462, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_Offset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8371451090673101462, guid: b6b546dc15a0cf24c890adefa4411d95, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.13
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -601,3 +668,4 @@ SceneRoots:
   - {fileID: 6294284882280833526}
   - {fileID: 684442753}
   - {fileID: 947014819}
+  - {fileID: 986629971}
